@@ -1,0 +1,777 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Bangaram | Sandy ❤️</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap');
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+ background:#100b20;color:white;
+ font-family:'DM Sans',sans-serif;
+ overflow:hidden;
+}
+
+button{font-family:inherit;cursor:pointer}
+
+#stars,#particles{
+ position:fixed;inset:0;width:100%;height:100%;
+ pointer-events:none;
+}
+
+#stars{z-index:0}
+#particles{z-index:2}
+
+.page{
+ position:fixed;inset:0;
+ z-index:1;
+ display:none;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+ padding:75px 20px 90px;
+ overflow-y:auto;
+ background:
+ radial-gradient(ellipse at 50% 35%,#63326d66,transparent 70%),
+ linear-gradient(150deg,#100b20,#21112f);
+ opacity:0;
+}
+
+.page.active{
+ display:flex;
+ animation:pageIn .7s ease forwards;
+}
+
+@keyframes pageIn{
+ from{opacity:0;transform:scale(.97)}
+ to{opacity:1;transform:scale(1)}
+}
+
+.content{max-width:760px;width:100%;margin:auto}
+
+.eyebrow{
+ color:#f3c9e8;letter-spacing:4px;
+ font-size:11px;text-transform:uppercase;
+ margin-bottom:18px;
+}
+
+h1,h2,h3{font-family:'Playfair Display',serif}
+
+h1{
+ font-size:clamp(38px,8vw,72px);
+ color:#ffe5f6;
+ text-shadow:0 0 25px #e78bd9;
+}
+
+h2{
+ font-size:clamp(30px,6vw,48px);
+ color:#ffd9ef;margin-bottom:22px;
+}
+
+h3{color:#ffcae9;font-size:23px;margin-bottom:12px}
+
+p{
+ color:#e3d6ed;font-size:16px;
+ line-height:1.8;
+}
+
+.main-btn{
+ border:1px solid #ffd1ed;
+ background:linear-gradient(120deg,#a74d9d,#653b9c);
+ color:white;border-radius:40px;
+ padding:13px 28px;font-size:15px;
+ margin:20px 7px 0;
+ box-shadow:0 0 20px #c66acb66;
+ transition:.3s;
+}
+
+.main-btn:hover{transform:translateY(-3px);box-shadow:0 0 30px #e89be8}
+
+.music-btn{
+ position:fixed;top:15px;right:15px;
+ z-index:10;display:none;
+ background:#4d286d;border:1px solid #d99ce9;
+ color:white;border-radius:30px;padding:10px 15px;
+}
+
+.navigation{
+ position:fixed;bottom:16px;left:0;right:0;
+ z-index:10;display:flex;justify-content:center;
+ align-items:center;gap:12px;padding:0 10px;
+}
+
+.nav-btn{
+ border:1px solid #dca9e8;
+ background:#39214e;color:white;
+ padding:10px 20px;border-radius:30px;
+}
+
+.nav-btn:disabled{opacity:.3;cursor:not-allowed}
+
+#pageNumber{
+ color:#e9c7ed;font-size:12px;
+ letter-spacing:2px;min-width:55px;
+}
+
+.heart{font-size:55px;animation:beat 1.8s infinite}
+@keyframes beat{50%{transform:scale(1.2)}}
+
+.story-card,.special-box,.wish-card,.memory-card{
+ padding:23px;margin:14px auto;
+ max-width:600px;
+ border:1px solid #dca9e855;
+ border-radius:20px;
+ background:#ffffff0d;
+ backdrop-filter:blur(8px);
+ transition:.3s;
+}
+
+.story-card:hover,.memory-card:hover{transform:translateY(-4px);border-color:#ffc8ed}
+
+.story-icon{font-size:32px;margin-bottom:10px}
+
+.special-grid{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:12px;margin-top:25px;
+}
+
+.special-box{padding:20px 10px;margin:0}
+.special-box p{font-size:13px}
+.emoji{font-size:32px;margin-bottom:10px}
+
+.letter-box{
+ background:#fff9f2;color:#583c55;
+ padding:30px;border-radius:10px;
+ max-width:650px;margin:auto;
+ box-shadow:0 10px 40px #0005;
+}
+.letter-box h2{color:#a64f8b}
+.letter-box p{color:#634c65;text-align:left;font-size:14px;line-height:1.85}
+.letter-sign{text-align:right;color:#a64f8b;margin-top:15px}
+
+.timeline{
+ border-left:2px solid #e5a6e9;
+ margin:30px auto;max-width:500px;text-align:left;
+}
+.timeline-item{padding:5px 0 22px 25px;position:relative}
+.timeline-item:before{
+ content:"✦";position:absolute;left:-9px;top:3px;
+ color:#ffd58c;background:#21112f;
+}
+
+.envelope{
+ background:linear-gradient(135deg,#e8a9d8,#a87cc8);
+ color:#382044;border-radius:16px;
+ padding:22px 15px;margin:12px auto;
+ max-width:440px;width:100%;
+ border:1px solid #ffe1f5;
+ box-shadow:0 0 18px #d88ae555;
+ transition:.3s;
+}
+.envelope:hover{transform:scale(1.02)}
+.envelope button{
+ background:transparent;border:0;color:#382044;
+ font-size:16px;font-weight:bold;width:100%;
+}
+.letter-content{
+ display:none;background:#fff9f2;
+ color:#583c55;padding:20px;border-radius:12px;
+ margin-top:15px;line-height:1.8;font-size:14px;
+}
+.letter-content.show{display:block;animation:pageIn .4s}
+
+.wish-card{
+ cursor:pointer;max-width:480px;
+}
+.wish-card p{font-size:14px}
+.wish-card .wish-answer{display:none;color:#ffe2a5;margin-top:12px}
+.wish-card.open .wish-answer{display:block;animation:pageIn .4s}
+
+.cake{font-size:90px;animation:float 3s infinite}
+@keyframes float{50%{transform:translateY(-12px)}}
+
+.photo-frame{
+ display:none;width:min(290px,75vw);
+ margin:22px auto;padding:8px;
+ border:2px solid #ffdc91;border-radius:20px;
+ box-shadow:0 0 25px #ffbd55,0 0 65px #e5a2ff88;
+ animation:reveal 2s ease forwards;
+}
+.photo-frame img{
+ width:100%;max-height:350px;
+ object-fit:cover;border-radius:14px;
+ display:block;
+}
+@keyframes reveal{
+ from{opacity:0;transform:scale(.4) rotate(-10deg);filter:blur(12px)}
+ to{opacity:1;transform:scale(1);filter:blur(0)}
+}
+
+.final-message{
+ font-size:clamp(30px,7vw,52px);
+ color:#ffe1a5;text-shadow:0 0 20px #f7b94e;
+ margin-top:20px;
+}
+
+.hidden{display:none!important}
+
+#page11{background:#090613}
+
+@media(max-width:600px){
+ .special-grid{grid-template-columns:1fr}
+ .special-box{padding:15px}
+ .page{padding:65px 16px 85px}
+ .story-card{padding:18px}
+ .letter-box{padding:20px}
+ p{font-size:14px}
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="stars"></canvas>
+<canvas id="particles"></canvas>
+
+<audio id="bgMusic" loop>
+ <source src="assets/friendship-song.mp3" type="audio/mpeg">
+</audio>
+
+<button class="music-btn" id="musicBtn" onclick="toggleMusic()">🎵 Pause Music</button>
+
+<!-- PAGE 1 -->
+<section class="page active" id="page1">
+ <div class="content">
+  <div class="heart">💗</div>
+  <div class="eyebrow">A little surprise for someone special</div>
+  <h1>Hey Sandy! ✨</h1>
+  <p style="margin-top:25px">
+   Ee roju nee kosam oka chinna surprise undhi...
+   <br>Ready na, naa Bangaram?
+  </p>
+  <button class="main-btn" onclick="startSurprise()">Open Your Surprise ✨</button>
+  <p style="font-size:12px;margin-top:20px">Made with lots of love, just for you ❤️</p>
+ </div>
+</section>
+
+<!-- PAGE 2 -->
+<section class="page" id="page2">
+ <div class="content">
+  <div class="eyebrow">Our little world</div>
+  <h2>Mana Friendship Story 🥹</h2>
+  <p>Chinnappudu modalaina mana parichayam... ippudu 19 years age ki vachina kuda alane continue avuthunna mana friendship.</p>
+
+  <div class="story-card">
+   <div class="story-icon">🌸</div>
+   <h3>Chinnappati Nunchi...</h3>
+   <p>Enni years gadichina, enni changes vachina, mana friendship lo unna aa bond matram eppatiki special eh.</p>
+  </div>
+
+  <div class="story-card">
+   <div class="story-icon">😂</div>
+   <h3>Mana Godavalu</h3>
+   <p>Enni sarlu godava padathamo manake teliyadhu! Kaani entha sepu matladakunda unna, malli maname kalisipotham. Adhe mana style!</p>
+  </div>
+
+  <div class="story-card">
+   <div class="story-icon">🫂</div>
+   <h3>Always Together</h3>
+   <p>Navvulu aina, badha aina, happy moments aina, anni share chesukune oka beautiful bond manadhi.</p>
+  </div>
+ </div>
+</section>
+
+<!-- PAGE 3 -->
+<section class="page" id="page3">
+ <div class="content">
+  <div class="eyebrow">You mean so much to me</div>
+  <h2>Nuvvu Naaku... ❤️</h2>
+  <p>Ninnu okka peru tho pilavadam na valla kaadhu. Endhukante nuvvu naaku chaala ekkuva.</p>
+
+  <div class="special-grid">
+   <div class="special-box">
+    <div class="emoji">💎</div>
+    <h3>Na Bangaram</h3>
+    <p>Na life lo chaala precious person.</p>
+   </div>
+   <div class="special-box">
+    <div class="emoji">🥹</div>
+    <h3>Na Second Mother</h3>
+    <p>Nenu wrong way lo velthe nannu correct chese person.</p>
+   </div>
+   <div class="special-box">
+    <div class="emoji">💗</div>
+    <h3>Na Bestie</h3>
+    <p>Na happiness, na memories, na partner in crime.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- PAGE 4 -->
+<section class="page" id="page4">
+ <div class="content">
+  <div class="eyebrow">A letter from my heart</div>
+  <div class="letter-box">
+   <h2>Dear Sandy... 💗</h2>
+   <p>
+    Nuvvu na life lo undadam nijanga naaku chaala special.
+    <br><br>
+    Nannu nenu kuda artham chesukoleni konni situations lo nuvvu nannu entho baaga artham chesukuntav.
+    <br><br>
+    Nenu edhaina wrong way lo velthunte, oka mother laaga nannu correct chesthav. Naaku emaina cheppali anipinchina, mundhu gurthochedhi nuvve.
+    <br><br>
+    Manam godava padina, kopam vachina, entha sepu matladakapoina... last ki malli maname kalisipotham.
+    <br><br>
+    Nuvvu naaku friend matrame kaadhu Sandy. Nuvvu na childhood, na second mother, na strength, na bangaram.
+    <br><br>
+    Ee friendship ni, ninnu eppudu vadulukovalani anukonu.
+    <br><br>
+    Mana madhya enni years gadichina, ee bond ilaane undalani korukuntunna.
+    <br><br>
+    Thank you for being YOU. Na life lo unnandhuku thank you! ❤️
+   </p>
+   <div class="letter-sign">Forever nee bestie 💗</div>
+  </div>
+ </div>
+</section>
+
+<!-- PAGE 5: NEW TIMELINE -->
+<section class="page" id="page5">
+ <div class="content">
+  <div class="eyebrow">A journey called us</div>
+  <h2>Mana 19 Years Journey 🌙</h2>
+  <p>Prathi year oka memory... prathi moment oka story.</p>
+
+  <div class="timeline">
+   <div class="timeline-item">
+    <h3>🌱 Childhood</h3>
+    <p>Appudu start ayina mana chinni friendship journey.</p>
+   </div>
+   <div class="timeline-item">
+    <h3>🦋 Growing Together</h3>
+    <p>Manam peruguthunna kodhi mana bond kuda inka strong avuthu vachindhi.</p>
+   </div>
+   <div class="timeline-item">
+    <h3>😂 Fights & Fun</h3>
+    <p>Godavalu, navvulu, alakaluu... anni mana story lo part eh.</p>
+   </div>
+   <div class="timeline-item">
+    <h3>💗 Today</h3>
+    <p>19 years age ki vachina, naa life lo nuvvu inka anthe special.</p>
+   </div>
+   <div class="timeline-item">
+    <h3>✨ Forever</h3>
+    <p>Inka enno memories create chesukovali manam!</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- PAGE 6: NEW THINGS -->
+<section class="page" id="page6">
+ <div class="content">
+  <div class="eyebrow">Little things I love about you</div>
+  <h2>Things That Remind Me Of You 💕</h2>
+
+  <div class="memory-card">
+   <div class="story-icon">🥹</div>
+   <h3>Your Understanding</h3>
+   <p>Nenu em cheppakapoina naa feelings ni artham chesukune nee nature.</p>
+  </div>
+
+  <div class="memory-card">
+   <div class="story-icon">🤍</div>
+   <h3>Your Caring Nature</h3>
+   <p>Naaku manchi jaragali ani korukuntu nannu guide chese nee heart.</p>
+  </div>
+
+  <div class="memory-card">
+   <div class="story-icon">😂</div>
+   <h3>Your Cute Anger</h3>
+   <p>Mana silly fights, alakaluu, malli automatic ga kalisipovadam.</p>
+  </div>
+
+  <div class="memory-card">
+   <div class="story-icon">🌷</div>
+   <h3>Your Presence</h3>
+   <p>Nuvvu pakkana unte chaalu, chaala things easy ga anipisthayi.</p>
+  </div>
+ </div>
+</section>
+
+<!-- PAGE 7: OPEN WHEN LETTERS -->
+<section class="page" id="page7">
+ <div class="content">
+  <div class="eyebrow">Little letters for you</div>
+  <h2>Open When... 💌</h2>
+  <p>Neekosam konni chinna letters. Okkokati open cheyyi!</p>
+
+  <div class="envelope">
+   <button onclick="openLetter(0)">💌 Open when you feel sad</button>
+   <div class="letter-content" id="letter0">
+    Hey Sandy! Edho oka roju badha ga undochu. Kaani okati gurthupettuko, nuvvu chaala precious person. Nee smile eppudu alane undali. Nenu eppudu nee happiness ni korukuntanu. ❤️
+   </div>
+  </div>
+
+  <div class="envelope">
+   <button onclick="openLetter(1)">💌 Open when you miss me</button>
+   <div class="letter-content" id="letter1">
+    Ayyooo! Nannu miss avuthunnava? 😂 Nenu kuda ninnu miss avuthunta. Mana memories gurthuchesuko. Mana next meeting lo malli chaala kaburlu cheppukovali! studies valla matramey manam duram untunnam ra naku kuda chala bhadhaga undi but edho oka roju mana ee duram antha povali ani heartful ga korukuntunna sandy bangaram!!!
+   </div>
+  </div>
+
+  <div class="envelope">
+   <button onclick="openLetter(2)">💌 Open when we fight</button>
+   <div class="letter-content" id="letter2">
+    Entha godava padina, entha kopam vachina, last ki naaku nuvve kavali ra Bangaram. Mana silly fights mana friendship ni eppudu marchalevu. Malla kalisipodham! ❤️
+   </div>
+  </div>
+
+  <div class="envelope">
+   <button onclick="openLetter(3)">💌 Open when you need a smile</button>
+   <div class="letter-content" id="letter3">
+    Oye Sandy! Smile cheyyi first! Nee smile ante naku chala istam bangaram 😂 Nee smile chusthe chaalu. Life lo enni problems vachina, avi temporary eh. Nuvvu chaala strong and special. Love you!
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- PAGE 8: 19 WISHES -->
+<section class="page" id="page8">
+ <div class="content">
+  <div class="eyebrow">19 years, 19 wishes</div>
+  <h2>19 Wishes For My Sandy 🎁</h2>
+  <p>Okkokati click chesthe nee kosam oka wish reveal avuthundhi!</p>
+
+  <div id="wishes"></div>
+ </div>
+</section>
+
+<!-- PAGE 9: BIRTHDAY -->
+<section class="page" id="page9">
+ <div class="content">
+  <div class="eyebrow">Today is all about you</div>
+  <div class="cake">🎂</div>
+  <h2>Happy Birthday Sandy! ❤️</h2>
+  <p>
+   Nee life lo enno beautiful moments raavali.
+   <br>Nuvvu anukunnavanni jaragaali.
+   <br>Eppudu ilaane navvuthu undaali.
+  </p>
+  <p style="color:#ffdbef;margin-top:20px">
+   Nuvvu eppudu happy ga undaali Bangaram! ✨
+  </p>
+  <p style="margin-top:20px">Make a wish, my girl! 🌟</p>
+ </div>
+</section>
+
+<!-- PAGE 10: PROMISE -->
+<section class="page" id="page10">
+ <div class="content">
+  <div class="eyebrow">A promise from my heart</div>
+  <h2>Our Friendship, Forever ♾️</h2>
+
+  <div class="story-card">
+   <div class="story-icon">🤝</div>
+   <h3>My Promise</h3>
+   <p>
+    Mana madhya enni misunderstandings vachina,
+    enni godavalu jarigina,
+    mana bond ni easy ga vadulukokudadhu.
+   </p>
+  </div>
+
+  <div class="story-card">
+   <div class="story-icon">🌙</div>
+   <h3>More Memories</h3>
+   <p>
+    Inka enno birthdays, enno navvulu,
+    enno adventures kalisi experience cheyyali.
+   </p>
+  </div>
+
+  <div class="story-card">
+   <div class="story-icon">💗</div>
+   <h3>Forever My Person</h3>
+   <p>
+    Nuvvu naaku eppatiki special eh Sandy.
+    Ee friendship na life lo oka beautiful gift.
+   </p>
+  </div>
+
+  <h2 style="margin-top:25px">Love You, My Bangaram! ❤️</h2>
+ </div>
+</section>
+
+<!-- PAGE 11: FINAL REVEAL -->
+<section class="page" id="page11">
+ <div class="content">
+  <div class="eyebrow">One last thing...</div>
+  <h2 id="revealTitle">Naa Bangaram Kosam... 💗</h2>
+  <p id="revealText">Ee chinna surprise lo most special part ippudu nee mundhuku vasthundhi...</p>
+
+  <button class="main-btn" id="revealBtn" onclick="revealPhoto()">Reveal Your Surprise ✨</button>
+
+  <div class="photo-frame" id="photoFrame">
+   <img src="assets/bestie.jpg" alt="My Bangaram Sandy">
+  </div>
+
+  <h1 class="final-message hidden" id="finalMessage">
+   HAPPY BIRTHDAY<br>MY BANGARAM! ❤️
+  </h1>
+
+  <p class="hidden" id="finalText" style="margin-top:20px">
+   Enni years aina, enni changes vachina,
+   nuvvu naaku eppatiki special eh.
+   <br>Love you Sandy! 🥹💗
+   <br><br>Forever and Always... ✨
+  </p>
+ </div>
+</section>
+
+<div class="navigation">
+ <button class="nav-btn" id="prevBtn" onclick="changePage(-1)" disabled>← Previous</button>
+ <span id="pageNumber">01 / 11</span>
+ <button class="nav-btn" id="nextBtn" onclick="changePage(1)" disabled>Next →</button>
+</div>
+
+<script>
+
+/* PAGE NAVIGATION */
+
+let currentPage = 1;
+const totalPages = 11;
+
+function updateNavigation(){
+ document.querySelectorAll(".page").forEach(page=>{
+  page.classList.remove("active");
+ });
+
+ const active = document.getElementById("page"+currentPage);
+ active.classList.add("active");
+
+ document.getElementById("pageNumber").innerText =
+ String(currentPage).padStart(2,"0")+" / "+totalPages;
+
+ document.getElementById("prevBtn").disabled =
+ currentPage === 1;
+
+ document.getElementById("nextBtn").disabled =
+ currentPage === totalPages;
+
+ document.getElementById("nextBtn").innerText =
+ currentPage === totalPages ? "Finished ❤️" : "Next →";
+}
+
+function changePage(direction){
+ if(currentPage + direction < 1 ||
+    currentPage + direction > totalPages) return;
+
+ currentPage += direction;
+ updateNavigation();
+}
+
+function startSurprise(){
+ const music = document.getElementById("bgMusic");
+
+ music.play().then(()=>{
+  document.getElementById("musicBtn").style.display="block";
+  document.getElementById("musicBtn").innerText="🎵 Pause Music";
+ }).catch(()=>{
+  document.getElementById("musicBtn").style.display="block";
+  document.getElementById("musicBtn").innerText="🎵 Play Music";
+ });
+
+ currentPage = 2;
+ updateNavigation();
+}
+
+function toggleMusic(){
+ const music=document.getElementById("bgMusic");
+ const btn=document.getElementById("musicBtn");
+
+ if(music.paused){
+  music.play().then(()=>btn.innerText="🎵 Pause Music");
+ }else{
+  music.pause();
+  btn.innerText="🎵 Play Music";
+ }
+}
+
+/* STARS */
+
+const starCanvas=document.getElementById("stars");
+const starCtx=starCanvas.getContext("2d");
+let stars=[];
+
+function resizeStars(){
+ starCanvas.width=innerWidth;
+ starCanvas.height=innerHeight;
+ stars=[];
+
+ for(let i=0;i<110;i++){
+  stars.push({
+   x:Math.random()*innerWidth,
+   y:Math.random()*innerHeight,
+   size:Math.random()*2+0.3,
+   speed:Math.random()*0.3+0.1,
+   alpha:Math.random()
+  });
+ }
+}
+
+function animateStars(){
+ starCtx.clearRect(0,0,starCanvas.width,starCanvas.height);
+
+ stars.forEach(s=>{
+  starCtx.beginPath();
+  starCtx.arc(s.x,s.y,s.size,0,Math.PI*2);
+  starCtx.fillStyle=`rgba(255,230,255,${s.alpha})`;
+  starCtx.fill();
+  s.y-=s.speed;
+  if(s.y<0)s.y=starCanvas.height;
+ });
+
+ requestAnimationFrame(animateStars);
+}
+
+resizeStars();
+animateStars();
+window.addEventListener("resize",resizeStars);
+
+/* OPEN WHEN LETTERS */
+
+function openLetter(index){
+ document.getElementById("letter"+index).classList.toggle("show");
+}
+
+/* 19 WISHES */
+
+const wishMessages=[
+"Nee life lo eppudu happiness undaali! 💗",
+"Nee dreams anni nijam avvali! 🌟",
+"Nee smile eppatiki ilaane undaali! 😊",
+"Neeku manchi opportunities raavali! ✨",
+"Nee heart eppudu peaceful ga undaali! 🕊️",
+"Neeku true happiness dorakaali! 🌸",
+"Nee confidence eppudu peragaali! 💪",
+"Nee journey beautiful ga undaali! 🦋",
+"Neeku enno success moments raavali! 🏆",
+"Nee life lo love and laughter undaali! ❤️",
+"Nee wishes anni fulfil avvali! 🎁",
+"Neeku manchi friends eppudu undaali! 🫂",
+"Nee bad days kuda strength ga maarali! 🌈",
+"Nee kindness eppudu alane undaali! 🌷",
+"Neeku unforgettable memories raavali! 📸",
+"Nee future bright ga undaali! 🌟",
+"Neeku health and happiness undaali! 💐",
+"Mana friendship eppudu special ga undaali! ♾️",
+"Last wish: Nuvvu eppudu happy ga undaali naa Bangaram! 🥹❤️"
+];
+
+const wishesContainer=document.getElementById("wishes");
+
+wishMessages.forEach((wish,index)=>{
+ const card=document.createElement("div");
+ card.className="wish-card";
+
+ card.innerHTML=`
+  <p>✨ Wish ${index+1} — Click to open</p>
+  <p class="wish-answer">${wish}</p>
+ `;
+
+ card.onclick=()=>card.classList.toggle("open");
+ wishesContainer.appendChild(card);
+});
+
+/* GOLDEN PARTICLES */
+
+const particleCanvas=document.getElementById("particles");
+const pCtx=particleCanvas.getContext("2d");
+let particles=[];
+let particleStarted=false;
+
+function resizeParticles(){
+ particleCanvas.width=innerWidth;
+ particleCanvas.height=innerHeight;
+}
+resizeParticles();
+window.addEventListener("resize",resizeParticles);
+
+function createParticles(){
+ particles=[];
+ for(let i=0;i<150;i++){
+  particles.push({
+   x:Math.random()*particleCanvas.width,
+   y:Math.random()*particleCanvas.height,
+   radius:Math.random()*2.5+0.5,
+   dx:(Math.random()-.5)*1.5,
+   dy:(Math.random()-.5)*1.5,
+   alpha:Math.random()
+  });
+ }
+}
+
+function animateParticles(){
+ pCtx.clearRect(0,0,particleCanvas.width,particleCanvas.height);
+
+ particles.forEach(p=>{
+  pCtx.beginPath();
+  pCtx.arc(p.x,p.y,p.radius,0,Math.PI*2);
+  pCtx.fillStyle=`rgba(255,205,105,${p.alpha})`;
+  pCtx.shadowBlur=14;
+  pCtx.shadowColor="#ffc85e";
+  pCtx.fill();
+
+  p.x+=p.dx;
+  p.y+=p.dy;
+
+  if(p.x<0||p.x>particleCanvas.width)p.dx*=-1;
+  if(p.y<0||p.y>particleCanvas.height)p.dy*=-1;
+ });
+
+ requestAnimationFrame(animateParticles);
+}
+
+/* PHOTO REVEAL */
+
+function revealPhoto(){
+ const photo=document.querySelector("#photoFrame img");
+
+ if(!photo.complete||photo.naturalWidth===0){
+  alert("Sandy photo ni assets folder lo bestie.jpg ani save cheyyi!");
+  return;
+ }
+
+ document.getElementById("revealBtn").style.display="none";
+ document.getElementById("revealTitle").innerText="This is my favourite person! ❤️";
+ document.getElementById("revealText").innerText=
+ "Na Bangaram... Na Second Mother... Na Bestie...";
+
+ document.getElementById("photoFrame").style.display="block";
+ document.getElementById("finalMessage").classList.remove("hidden");
+ document.getElementById("finalText").classList.remove("hidden");
+
+ for(let i=0;i<140;i++){
+  particles.push({
+   x:particleCanvas.width/2,
+   y:particleCanvas.height/2,
+   radius:Math.random()*4+1,
+   dx:(Math.random()-.5)*10,
+   dy:(Math.random()-.5)*10,
+   alpha:1
+  });
+ }
+}
+
+updateNavigation();
+
+</script>
+</body>
+</html>
